@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Libre Franklin Variable", system-ui, sans-serif;
+  --color-forest: #123f33;
+  --color-forest-lift: #1d5646;
+  --color-forest-ink: #c9ddd3;
+  --color-ground: #e6eee8;
+  --color-sheet: #ffffff;
+  --color-sage: #f1f6f2;
+  --color-rule: #cbd8cf;
+  --color-field: #7f968a;
+  --color-ink: #17251f;
+  --color-soft: #4c6157;
+  --color-overprint: #b0207a;
+  --color-overprint-deep: #8b135e;
+  --color-overprint-wash: #fbeaf3;
+  --color-water: #2271b3;
+  --color-notice: #ffe08a;
+  --color-notice-ink: #3f2f00;
+  --color-wrong: #a3260f;
+}
+
+@layer base {
+  html { background: var(--color-ground); color: var(--color-ink); font-family: var(--font-sans); }
+  body { font-size: 0.9375rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; font-weight: 680; line-height: 1.25; }
+  p { text-wrap: pretty; }
+  ::selection { background: #f0b3d3; }
+  :focus-visible { outline: 2px solid var(--color-overprint); outline-offset: 2px; border-radius: 3px; }
+  header :focus-visible { outline-color: #fff; }
+  button, select, input[type="range"], input[type="file"], summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  input[type="range"], input[type="checkbox"], input[type="radio"] { accent-color: var(--color-overprint); }
+  table { font-variant-numeric: tabular-nums; }
+  * { scrollbar-color: var(--color-field) transparent; scrollbar-width: thin; }
+}
+
+@layer components {
+  .sheet { @apply rounded-lg border border-rule bg-sheet; }
+  .btn { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md bg-overprint px-4 font-semibold text-white transition-colors duration-150 hover:bg-overprint-deep disabled:bg-rule disabled:text-soft; }
+  .btn-quiet { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-field bg-sheet px-4 font-semibold text-ink transition-colors duration-150 hover:bg-sage disabled:text-field; }
+  .field { @apply min-h-10 w-full rounded-md border border-field bg-sheet px-3 text-ink hover:border-soft; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

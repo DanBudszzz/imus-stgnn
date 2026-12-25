@@ -1,0 +1,12 @@
+torch>=2.6,<2.16  # PyTorch Geometric 2.8 still needs torch.jit.script
+torch_geometric>=2.6
+numpy
+pandas>=2.2
+scikit-learn>=1.5
+networkx
+shapely>=2.1
+fastapi
+uvicorn
+python-multipart
+httpx
+pytest
